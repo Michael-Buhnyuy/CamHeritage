@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>History | Centre Region | CamHeritage</title>
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../css/region.css">
+
+<style>
+/* Additional History Page Styles */
+:root {
+    --primary-color: #1E3A5F;
+    --secondary-color: #475569;
+    --accent-color: #0D9488;
+    --light-color: #F8FAFC;
+    --dark-color: #1E293B;
+    --border-color: #E2E8F0;
+    --white: #ffffff;
+}
+
+/* NAV - Using site-wide styles */
+nav {
+    background: var(--primary-color);
+    padding: 1rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 2rem;
+    font-size: 1.1rem;
+}
+nav .nav-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-right: auto;
+}
+
+/* HERO */
+.hero {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+}
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(50%);
+}
+.hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    text-align: center;
+    max-width: 800px;
+}
+.hero-text h1 {
+    font-size: 5.5rem;
+    margin: 0 0 1rem 0;
+    font-weight: 1000;
+    color: var(--white);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+.hero-text p {
+    font-size: 1.4rem;
+    opacity: 0.95;
+    
+}
+
+/* HISTORICAL SCOPE SECTION */
+.historical-scope {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #2d4a6f 100%);
+    color: white;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+.historical-scope h2 {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+.historical-scope p {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.95);
+}
+.scope-details {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+.scope-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+.scope-item span {
+    font-size: 1.3rem;
+}
+
+/* TIMELINE SECTION */
+.timeline-section {
+    padding: 5rem 2rem;
+    background: var(--light-color);
+}
+.timeline-section h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+}
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent-color), var(--primary-color));
+    border-radius: 2px;
+}
+.timeline-item {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: calc(50% + 30px);
+    position: relative;
+    margin-bottom: 2rem;
+}
+.timeline-item:nth-child(even) {
+    justify-content: flex-start;
+    padding-right: 0;
+    padding-left: calc(50% + 30px);
+}
+.timeline-content {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(40, 58, 95, 0.2);
+    max-width: 1200px;
+    position: relative;
+}
+.timeline-item:nth-child(even) .timeline-content {
+    text-align: left;
+}
+.timeline-year {
+    position: absolute;
+    background: var(--accent-color);
+    color: white;
+    padding: 0.95rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 1rem;
+    top: -15px;
+}
+.timeline-item:nth-child(odd) .timeline-year {
+    right: -80px;
+}
+.timeline-item:nth-child(even) .timeline-year {
+    left: -80px;
+}
+.timeline-content h3 {
+    color: var(--primary-color);
+    margin: 0.5rem 0;
+    font-size: 1.2rem;
+}
+.timeline-content p {
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    margin: 0;
+}
+.timeline-dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--accent-color);
+    border: 4px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(13, 148, 136, 0.4);
+    z-index: 1;
+}
+
+/* HISTORICAL SECTIONS */
+.historical-sections {
+    padding: 5rem 2rem;
+    max-width: 1900px;
+    margin: 0 auto;
+}
+.historical-sections h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+}
+.era-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    align-items: center;
+}
+.era-section:nth-child(even) {
+    direction: rtl;
+}
+.era-section:nth-child(even) > * {
+    direction: ltr;
+}
+.era-image {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(30, 58, 95, 0.15);
+}
+.era-image img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.era-image:hover img {
+    transform: scale(1.05);
+}
+.era-content {
+    padding: 1rem;
+}
+.era-label {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.era-content h3 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+.era-content p {
+    color: var(--secondary-color);
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+.era-highlights {
+    margin-top: 1.5rem;
+    padding-left: 1.5rem;
+}
+.era-highlights li {
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+/* FEATURED ARTICLES */
+.featured-articles {
+    padding: 5rem 2rem;
+    background: var(--light-color);
+}
+.featured-articles h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+}
+.articles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.article-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.08);
+    transition: all 0.4s ease;
+}
+.article-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(30, 58, 95, 0.15);
+}
+.article-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.article-content {
+    padding: 1.5rem;
+}
+.article-tag {
+    display: inline-block;
+    background: rgba(13, 148, 136, 0.1);
+    color: var(--accent-color);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+.article-content h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+}
+.article-content p {
+    color: var(--secondary-color);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+.article-link {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: all 0.3s ease;
+}
+.article-link:hover {
+    gap: 0.8rem;
+    color: var(--primary-color);
+}
+
+/* SIDEBAR LAYOUT */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+.sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+.side-panel {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.08);
+    margin-bottom: 2rem;
+}
+.side-panel h3 {
+    color: var(--primary-color);
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+.key-dates-list {
+    list-style: none;
+}
+.key-dates-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+}
+.key-dates-list li:last-child {
+    border-bottom: none;
+}
+.key-dates-list .date {
+    font-weight: 700;
+    color: var(--accent-color);
+}
+.key-dates-list .event {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+.figures-list {
+    list-style: none;
+}
+.figures-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+.figures-list li:last-child {
+    border-bottom: none;
+}
+.figures-list .name {
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+}
+.figures-list .role {
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+}
+.cultural-highlights ul {
+    list-style: none;
+    padding: 0;
+}
+.cultural-highlights li {
+    padding: 0.6rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: var(--secondary-color);
+}
+.cultural-highlights li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-size: 0.7rem;
+    top: 0.8rem;
+}
+
+/* CREDIBILITY SECTION */
+.credibility-section {
+    background: var(--dark-color);
+    color: white;
+    padding: 4rem 2rem;
+}
+.credibility-section h2 {
+    color: white;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+.credibility-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.credibility-item {
+    text-align: center;
+    padding: 1.5rem;
+}
+.credibility-item span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+.credibility-item h4 {
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+.credibility-item p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+}
+
+/* NAVIGATION DEPTH */
+.nav-depth {
+    padding: 4rem 2rem;
+    background: var(--light-color);
+    text-align: center;
+}
+.nav-depth h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+.nav-depth-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.nav-depth-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.08);
+    flex: 1;
+    min-width: 200px;
+    max-width: 280px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+.nav-depth-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(30, 58, 95, 0.15);
+}
+.nav-depth-card span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+.nav-depth-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+.nav-depth-card p {
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* MEDIA SECTION */
+.media-section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.media-section h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+.media-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+.media-item {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+}
+.media-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+.media-item:hover img {
+    transform: scale(1.1);
+}
+.media-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    padding: 1rem;
+    color: white;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.media-item:hover .media-overlay {
+    opacity: 1;
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    color: #aaa;
+    text-align: center;
+    padding: 2rem;
+}
+footer a {
+    color: #aaa;
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.3s ease;
+}
+footer a:hover {
+    color: var(--accent-color);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .main-content {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+@media (max-width: 768px) {
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    .timeline::before {
+        left: 20px;
+    }
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+        padding-left: 60px;
+        padding-right: 0;
+        justify-content: flex-start;
+    }
+    .timeline-item:nth-child(even) .timeline-content {
+        text-align: left;
+    }
+    .timeline-year,
+    .timeline-item:nth-child(even) .timeline-year,
+    .timeline-item:nth-child(odd) .timeline-year {
+        left: -40px;
+        right: auto;
+    }
+    .timeline-dot {
+        left: 20px;
+    }
+    .era-section,
+    .era-section:nth-child(even) {
+        grid-template-columns: 1fr;
+        direction: ltr;
+    }
+    .scope-details {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="../../index.html" class="nav-brand">CamHeritage</a>
+    <a href="../../index.html">Home</a>
+    <a href="../centre.html">Centre Region</a>
+    <a href="#">Culture</a>
+    <a href="#">Geography</a>
+    <a href="#">Politics</a>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <img src="../../assets/images/yaoundehistorypage.jpg" alt="Historical Yaoundé">
+    <div class="hero-text">
+        <h1>History of the Centre Region</h1>
+        <p>From pre-colonial Beti kingdoms to the political heart of modern Cameroon — exploring centuries of transformation.</p>
+    </div>
+</section>
+
+<!-- HISTORICAL SCOPE SECTION -->
+<section class="historical-scope">
+    <h2>About This Historical Archive</h2>
+    <p>
+        This archive explores the political, cultural, and colonial transformations of the Centre Region 
+        from pre-colonial Beti kingdoms to post-independence Cameroon. Through documented events, oral histories, 
+        and archival records, we trace the evolution of Yaoundé from a strategic colonial outpost to the 
+        nation's capital — examining the people, powers, and events that shaped this pivotal region.
+    </p>
+    <div class="scope-details">
+        <div class="scope-item">
+            <span>📅</span>
+            <span>Pre-colonial era – Present</span>
+        </div>
+        <div class="scope-item">
+            <span>🗺️</span>
+            <span>Centre Region, Cameroon</span>
+        </div>
+        <div class="scope-item">
+            <span>🎯</span>
+            <span>Political, Colonial & Cultural History</span>
+        </div>
+    </div>
+</section>
+
+<!-- TIMELINE SECTION -->
+<section class="timeline-section">
+    <h2>Key Historical Milestones</h2>
+    <div class="timeline">
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-year">1888</span>
+                <h3>German Station Established</h3>
+                <p>German colonial officer Guido von Wissmann establishes a military station at Yaoundé, marking the beginning of formal colonial administration.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-year">1900</span>
+                <h3>Yaoundé Becomes Regional Capital</h3>
+                <p>The settlement grows in importance as the German administration consolidates control over the interior regions.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-year">1916</span>
+                <h3>French Occupation</h3>
+                <p>Following World War I, French forces capture Yaoundé. The city becomes the capital of French Cameroon.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-year">1960</span>
+                <h3>Independence of Cameroon</h3>
+                <p>Cameroon gains independence from France. Yaoundé remains the political capital of the new nation.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-year">1982</span>
+                <h3>Presidential Transition</h3>
+                <p>Historic leadership transition as President Ahmadou Ahidjo steps down, marking a new era in Cameroonian politics.</p>
+            </div>
+        </div>
+        
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+                <span class="timeline-year">2022</span>
+                <h3>Regional Autonomy</h3>
+                <p>Decentralization reforms bring increased autonomy to the Centre Region under the 2022elected regional council.</p>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- STRUCTURED HISTORICAL SECTIONS -->
+<section class="historical-sections">
+    <h2>Historical Eras</h2>
+    
+    <!-- Pre-Colonial Era -->
+    <div class="era-section">
+        <div class="era-image">
+            <img src="../../assets/images/ewondokingdom.jpg" alt="Beti People">
+        </div>
+        <div class="era-content">
+            <span class="era-label">Pre-Colonial Era</span>
+            <h3>The Beti People & Traditional Governance</h3>
+            <p>
+                Before European arrival, the Centre Region was home to the Beti-Pahuin peoples, particularly the Ewondo, 
+                Eton, and Bulu subgroups. These forest-dwelling communities developed sophisticated political systems 
+                centered around clan-based governance and the Mveng traditions.
+            </p>
+            <ul class="era-highlights">
+                <li><strong>Social Structure:</strong> Organized around extended family clans (mvama) with elected chiefs</li>
+                <li><strong>Economy:</strong> Subsistence agriculture, fishing, and trade networks across the forest zone</li>
+                <li><strong>Culture:</strong> Rich oral traditions, Mveng secret societies, and spiritual leadership</li>
+                <li><strong>Trade:</strong> Key corridors connecting coastal and inland communities</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- German Colonial Period -->
+    <div class="era-section">
+        <div class="era-image">
+            <img src="../../assets/images/yaoundecolo.webp" alt="German Colonial Period">
+        </div>
+        <div class="era-content">
+            <span class="era-label">German Colonial Period (1884–1916)</span>
+            <h3>Founding of Yaoundé</h3>
+            <p>
+                In 1887-88, German colonial officer Guido von Wissmann established a military post at Yaoundé, 
+                strategically positioned between the coast and the interior. The station grew rapidly as the 
+                Germans built infrastructure and administrative systems.
+            </p>
+            <ul class="era-highlights">
+                <li><strong>1888:</strong> Founding of Yaoundé as German military station</li>
+                <li><strong>1895:</strong> Installation of first telegraph line connecting to the coast</li>
+                <li><strong>1900s:</strong> Construction of road networks and administrative buildings</li>
+                <li><strong>Key Figure:</strong> Chief Charles Atangana emerges as key intermediary</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- French Administration -->
+    <div class="era-section">
+        <div class="era-image">
+            <img src="../../assets/images/yaoundefonda.jfif" alt="French Administration">
+        </div>
+        <div class="era-content">
+            <span class="era-label">French Administration (1916–1960)</span>
+            <h3>Urban Expansion & Institutional Development</h3>
+            <p>
+                Following Germany's defeat in World War I, French forces occupied Yaoundé in 1916. Under French 
+                mandate rule, the city transformed from a colonial outpost into a modern administrative center. 
+                The French invested heavily in education, infrastructure, and urban planning.
+            </p>
+            <ul class="era-highlights">
+                <li><strong>1916:</strong> French occupation and establishment of administrative capital</li>
+                <li><strong>1930s:</strong> Construction of colonial governor's residence and government buildings</li>
+                <li><strong>Education:</strong> Development of French-language schools and technical institutes</li>
+                <li><strong>Urban Growth:</strong> Modern city planning with European-style boulevards</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Post-Independence Era -->
+    <div class="era-section">
+        <div class="era-image">
+            <img src="../../assets/images/centre.jpg" alt="Modern Yaoundé">
+        </div>
+        <div class="era-content">
+            <span class="era-label">Post-Independence Era (1960–Present)</span>
+            <h3>Political Capital & National Institutions</h3>
+            <p>
+                Since Cameroon's independence in 1960, Yaoundé has served as the political and administrative 
+                heart of the nation. The city hosts the presidential palace, national assembly, and numerous 
+                international embassies. Modernization efforts have transformed the Centre Region into a 
+                hub for education, culture, and governance.
+            </p>
+            <ul class="era-highlights">
+                <li><strong>1960:</strong> Independence — Yaoundé becomes capital of Republic of Cameroon</li>
+                <li><strong>1972:</strong> Unification of English and French Cameroon</li>
+                <li><strong>1982:</strong> Presidential transition from Ahidjo to Biya</li>
+                <li><strong>Present:</strong> Centre Region as center of government, diplomacy, and education</li>
+            </ul>
+        </div>
+    </div>
+    
+</section>
+
+<!-- MAIN CONTENT WITH SIDEBAR -->
+<div class="main-content">
+    
+    <!-- Featured Articles -->
+    <div class="featured-articles" style="padding: 0;">
+        <h2>Featured Historical Articles</h2>
+        <div class="articles-grid">
+            
+            <div class="article-card">
+                <img src="../../assets/images/yaoundecolo.webp" alt="Charles Atangana">
+                <div class="article-content">
+                    <span class="article-tag">Historical Figure</span>
+                    <h3>Charles Atangana: The Paramount Chief</h3>
+                    <p>Explore the life of the influential Ewondo leader who bridged colonial powers and his people, serving as a key administrator under both German and French rule.</p>
+                    <a href="#" class="article-link">Read More →</a>
+                </div>
+            </div>
+            
+            <div class="article-card">
+                <img src="../../assets/images/centerhis.jpg" alt="Beti Culture">
+                <div class="article-content">
+                    <span class="article-tag">Cultural Heritage</span>
+                    <h3>The Beti-Pahuin Ethnic Groups</h3>
+                    <p>Discover the traditions, languages, and social structures of the Ewondo, Eton, and Bulu peoples who have called this region home for centuries.</p>
+                    <a href="#" class="article-link">Read More →</a>
+                </div>
+            </div>
+            
+            <div class="article-card">
+                <img src="../../assets/images/yaoundefonda.jfif" alt="Founding of Yaoundé">
+                <div class="article-content">
+                    <span class="article-tag">Colonial History</span>
+                    <h3>The Founding of Yaoundé</h3>
+                    <p>Trace the origins of Cameroon's capital from a German military station to a modern metropolis through archival records and historical accounts.</p>
+                    <a href="#" class="article-link">Read More →</a>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Media Gallery -->
+        <div class="media-section">
+            <h2>Historical Gallery</h2>
+            <div class="media-gallery">
+                <div class="media-item">
+                    <img src="../../assets/images/yaoundehistorypage.jpg" alt="Historic Yaoundé">
+                    <div class="media-overlay">Colonial Yaoundé (1920s)</div>
+                </div>
+                <div class="media-item">
+                    <img src="../../assets/images/yaoundecolo.webp" alt="German Architecture">
+                    <div class="media-overlay">German Colonial Buildings</div>
+                </div>
+                <div class="media-item">
+                    <img src="../../assets/images/yaoundefonda.jfif" alt="Traditional Market">
+                    <div class="media-overlay">Traditional Market</div>
+                </div>
+                <div class="media-item">
+                    <img src="../../assets/images/ewondokingdom.jpg" alt="Royal Palace">
+                    <div class="media-overlay">Royal Palace Replica</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        
+        <div class="side-panel">
+            <h3>Key Dates</h3>
+            <ul class="key-dates-list">
+                <li>
+                    <span class="date">1888</span>
+                    <span class="event">German station founded</span>
+                </li>
+                <li>
+                    <span class="date">1916</span>
+                    <span class="event">French occupation</span>
+                </li>
+                <li>
+                    <span class="date">1960</span>
+                    <span class="event">Independence</span>
+                </li>
+                <li>
+                    <span class="date">1972</span>
+                    <span class="event">Unification</span>
+                </li>
+                <li>
+                    <span class="date">1982</span>
+                    <span class="event">Presidential transition</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="side-panel">
+            <h3>Important Figures</h3>
+            <ul class="figures-list">
+                <li>
+                    <span class="name">Charles Atangana</span>
+                    <span class="role">Paramount Chief (c. 1855–1943)</span>
+                </li>
+                <li>
+                    <span class="name">Guido von Wissmann</span>
+                    <span class="role">German Colonial Officer</span>
+                </li>
+                <li>
+                    <span class="name">Ahmadou Ahidjo</span>
+                    <span class="role">First President (1960-1982)</span>
+                </li>
+                <li>
+                    <span class="name">Paul Biya</span>
+                    <span class="role">Current President (1982-present)</span>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="side-panel">
+            <h3>Cultural Highlights</h3>
+            <div class="cultural-highlights">
+                <ul>
+                    <li>Ewondo language & traditions</li>
+                    <li>Mveng secret societies</li>
+                    <li>Traditional Beti cuisine</li>
+                    <li>Ekang drum music</li>
+                    <li>Annual Ngondo Festival</li>
+                </ul>
+            </div>
+        </div>
+        
+    </aside>
+    
+</div>
+
+<!-- ARCHIVAL CREDIBILITY SECTION -->
+<section class="credibility-section">
+    <h2>Archival Sources & References</h2>
+    <div class="credibility-grid">
+        
+        <div class="credibility-item">
+            <span>📚</span>
+            <h4>Published Sources</h4>
+            <p>Academic publications on Cameroonian history, colonial archives, and scholarly journals.</p>
+        </div>
+        
+        <div class="credibility-item">
+            <span>🗣️</span>
+            <h4>Oral Traditions</h4>
+            <p>Preserved accounts from Beti elders and community historians passed through generations.</p>
+        </div>
+        
+        <div class="credibility-item">
+            <span>🏛️</span>
+            <h4>Government Records</h4>
+            <p>National archives, colonial administration documents, and official historical records.</p>
+        </div>
+        
+        <div class="credibility-item">
+            <span>🔍</span>
+            <h4>Historical Societies</h4>
+            <p>Collaborations with Cameroonian historical associations and cultural institutions.</p>
+        </div>
+        
+    </div>
+</section>
+
+<!-- NAVIGATION DEPTH -->
+<section class="nav-depth">
+    <h2>Continue Exploring</h2>
+    <div class="nav-depth-grid">
+        
+        <a href="#" class="nav-depth-card">
+            <span>🎭</span>
+            <h4>Culture</h4>
+            <p>Festivals, music, traditions, and living heritage of the Centre Region</p>
+        </a>
+        
+        <a href="#" class="nav-depth-card">
+            <span>🗺️</span>
+            <h4>Geography</h4>
+            <p>Landscapes, climate, and natural features of the region</p>
+        </a>
+        
+        <a href="#" class="nav-depth-card">
+            <span>🏛️</span>
+            <h4>Politics</h4>
+            <p>Government institutions, administration, and political history</p>
+        </a>
+        
+        <a href="../centre.html" class="nav-depth-card">
+            <span>🔙</span>
+            <h4>Region Overview</h4>
+            <p>Return to Centre Region main page</p>
+        </a>
+        
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        <a href="../../index.html">Home</a> |
+        <a href="#">About</a> |
+        <a href="#">Contact</a> |
+        <a href="#">Privacy Policy</a>
+    </p>
+    <p>© 2026 CamHeritage — Preserving Cultural Memory</p>
+</footer>
+
+<script>
+// Smooth reveal animations
+const observerOptions = {
+    threshold: 0.2,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Observe timeline items
+document.querySelectorAll('.timeline-item').forEach((item, index) => {
+    item.style.opacity = '0';
+    item.style.transform = 'translateY(30px)';
+    item.style.transition = `all 0.6s ease ${index * 0.15}s`;
+    observer.observe(item);
+});
+
+// Observe era sections
+document.querySelectorAll('.era-section').forEach((section, index) => {
+    section.style.opacity = '0';
+    section.style.transform = 'translateY(40px)';
+    section.style.transition = `all 0.7s ease ${index * 0.2}s`;
+    observer.observe(section);
+});
+
+// Observe article cards
+document.querySelectorAll('.article-card').forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+    card.style.transition = `all 0.5s ease ${index * 0.1}s`;
+    observer.observe(card);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Festivals | Centre Region | CamHeritage</title>
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="stylesheet" href="../../css/region.css">
+
+<style>
+/* Festival Page - Vibrant & Energetic Theme */
+:root {
+    --primary-color: #B45309;
+    --secondary-color: #92400E;
+    --accent-color: #D97706;
+    --warm-bg: #FFFBEB;
+    --dark-text: #2D1605;
+    --light-text: #FEF3C7;
+    --celebration-red: #DC2626;
+    --forest-green: #15803D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: var(--warm-bg);
+    color: var(--dark-text);
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+nav {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    padding: 1rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    margin-right: 2rem;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+nav a:hover {
+    color: var(--light-text);
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+nav .nav-brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-right: auto;
+}
+
+/* HERO SECTION */
+.hero {
+    position: relative;
+    height: 550px;
+    overflow: hidden;
+}
+.hero img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(19, 0, 71, 0.6) 50%, rgba(0, 0, 0, 0.5) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+.hero-overlay h1 {
+    font-size: 6rem;
+    font-weight: 800;
+    color: wheat;
+    margin-bottom: 1rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+.hero-overlay p {
+    font-size: 1.6rem;
+    font-weight: 500;
+    opacity: 0.95;
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.festive-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80"><path fill="%23FFFBEB" d="M0,80 L0,40 Q150,0 300,40 T600,40 T900,40 T1200,40 L1200,80 Z"/></svg>') no-repeat bottom;
+    background-size: cover;
+}
+
+.cultural-intro {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: white;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.cultural-intro h2 {
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+}
+.cultural-intro p {
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: #5D4037;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ==================== FESTIVAL GRID - ADJUSTABLE SECTION ==================== */
+
+
+.festival-grid-section {
+    padding: 4rem 2rem;
+    background: linear-gradient(180deg, var(--warm-bg) 0%, #FDE68A 100%);
+}
+.section-title {
+    text-align: center;
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 3rem;
+}
+.festival-grid {
+    max-width: 1600px;           /* <-- ADJUSTABLE: Container width */
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));  /* <-- ADJUSTABLE: Card width */
+    gap: 2rem;                   /* <-- ADJUSTABLE: Gap between cards */
+    padding: 0 2rem;
+}
+.festival-card {
+    width: 100%;
+    min-height: 420px;           /* <-- ADJUSTABLE: Card height */
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(180,83,9,0.15);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+.festival-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--celebration-red));
+}
+.festival-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(180,83,9,0.25);
+}
+.festival-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.festival-card:hover img {
+    transform: scale(1.1);
+}
+.festival-card-content {
+    padding: 1.8rem;
+}
+.festival-card-content h3 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+}
+.festival-card-content p {
+    color: #6D4C41;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+}
+.festival-card-content a {
+    text-decoration: none;
+    color: var(--accent-color);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+.festival-card-content a:hover {
+    gap: 1rem;
+    color: var(--celebration-red);
+}
+/* ==================== END FESTIVAL GRID ==================== */
+
+/* FEATURED FESTIVAL SECTION */
+.featured-festival {
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+.featured-festival h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 3rem;
+    color: white;
+}
+.featured-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+.featured-image {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+.featured-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+.featured-content {
+    padding: 1rem;
+}
+.featured-label {
+    display: inline-block;
+    background: var(--accent-color);
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.featured-content h3 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--light-text);
+}
+.featured-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+    opacity: 0.95;
+}
+.featured-highlights {
+    list-style: none;
+    padding: 0;
+}
+.featured-highlights li {
+    padding: 0.8rem 0;
+    padding-left: 2rem;
+    position: relative;
+    color: var(--light-text);
+    font-size: 1rem;
+}
+.featured-highlights li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+}
+
+/* FESTIVAL ELEMENTS SECTION */
+.festival-elements {
+    padding: 5rem 2rem;
+    background: white;
+}
+.festival-elements h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+}
+.elements-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+.element-box {
+    background: linear-gradient(135deg, var(--warm-bg) 0%, #FEF3C7 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(180,83,9,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+.element-box:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+}
+.element-icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: block;
+}
+.element-box h3 {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+.element-box p {
+    color: #6D4C41;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* FESTIVAL CALENDAR */
+.festival-calendar {
+    padding: 5rem 2rem;
+    background: linear-gradient(180deg, #FDE68A 0%, var(--warm-bg) 100%);
+}
+.festival-calendar h2 {
+    text-align: center;
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+}
+.calendar-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(180,83,9,0.15);
+}
+.calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.calendar-table th {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    text-align: left;
+}
+.calendar-table td {
+    padding: 1.2rem;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 1rem;
+}
+.calendar-table tr:last-child td {
+    border-bottom: none;
+}
+.calendar-table tr:hover {
+    background: var(--warm-bg);
+}
+.calendar-table .month {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+.calendar-table .festival-name {
+    font-weight: 600;
+    color: var(--dark-text);
+}
+.calendar-table .significance {
+    color: #6D4C41;
+}
+
+/* MEDIA SECTION */
+.media-section {
+    padding: 5rem 2rem;
+    background: var(--dark-text);
+    color: white;
+}
+.media-section h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 3rem;
+    color: white;
+}
+.media-gallery {
+    max-width: 1900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+.media-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/3;
+    cursor: pointer;
+}
+.media-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.media-item:hover img {
+    transform: scale(1.15);
+}
+.media-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding: 1.5rem;
+    color: white;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.media-item:hover .media-overlay {
+    opacity: 1;
+}
+.video-placeholder {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+.video-placeholder span {
+    font-size: 3rem;
+}
+.video-placeholder p {
+    color: var(--light-text);
+}
+
+/* CULTURAL PRESERVATION NOTE */
+.preservation-note {
+    padding: 4rem 2rem;
+    background: white;
+    text-align: center;
+}
+.preservation-note h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+.preservation-note p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #5D4037;
+}
+.preservation-badges {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+.badge {
+    background: linear-gradient(135deg, var(--forest-green), #166534);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* NAVIGATION DEPTH */
+.nav-depth {
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, var(--warm-bg) 0%, #FEF3C7 100%);
+    text-align: center;
+}
+.nav-depth h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+.nav-depth-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+.nav-depth-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(180,83,9,0.12);
+    flex: 1;
+    min-width: 200px;
+    max-width: 250px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    border: 2px solid transparent;
+}
+.nav-depth-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-color);
+}
+.nav-depth-card span {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+.nav-depth-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+.nav-depth-card p {
+    color: #6D4C41;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* FOOTER */
+footer {
+    background: var(--dark-text);
+    color: #A1887F;
+    text-align: center;
+    padding: 2rem;
+}
+footer a {
+    color: #A1887F;
+    text-decoration: none;
+    margin: 0 1rem;
+    transition: color 0.3s ease;
+}
+footer a:hover {
+    color: var(--accent-color);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero-overlay h1 {
+        font-size: 2.5rem;
+    }
+    .hero-overlay p {
+        font-size: 1.2rem;
+    }
+    .featured-container {
+        grid-template-columns: 1fr;
+    }
+    .elements-grid {
+        grid-template-columns: 1fr;
+    }
+    .nav-depth-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .nav-depth-card {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="../../index.html" class="nav-brand">CamHeritage</a>
+    <a href="../../index.html">Home</a>
+    <a href="../centre.html">Centre Region</a>
+    <a href="#">History</a>
+    <a href="#">Geography</a>
+    <a href="#">Politics</a>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <img src="../../assets/images/centerfestival.jpg" alt="Festival Celebration">
+    <div class="hero-overlay">
+        <h1>Festivals of the Centre Region</h1>
+        <p>Rhythm, Ritual, and Living Identity</p>
+    </div>
+    <div class="festive-decoration"></div>
+</section>
+
+<!-- INTRODUCTORY CULTURAL CONTEXT -->
+<section class="cultural-intro">
+    <h2>The Heartbeat of Beti Culture</h2>
+    <p>
+        Festivals in the Centre Region are not mere celebrations — they are living expressions of identity, 
+        passed down through generations as sacred rituals. Rooted in the Beti-Pahuin traditions, these 
+        ceremonies connect communities to their ancestors, celebrate agricultural cycles, and reinforce 
+        royal authority. From the powerful drum beats of the Ewondo to the colorful masks of royal 
+        processions, each festival tells a story of resilience, spirituality, and communal unity.
+    </p>
+</section>
+
+<!-- FESTIVAL GRID -->
+<section class="festival-grid-section">
+    <h2 class="section-title">Major Festivals & Celebrations</h2>
+    <div class="festival-grid">
+        
+        <div class="festival-card">
+            <img src="../../assets/images/c-dance.jpg" alt="Beti Traditional Ceremonies">
+            <div class="festival-card-content">
+                <h3>Beti Traditional Ceremonies</h3>
+                <p>Ritual dances, ancestral invocations, and sacred drumming that unite communities in spiritual reverence.</p>
+                <a href="#">Explore Festival →</a>
+            </div>
+        </div>
+        
+        <div class="festival-card">
+            <img src="../../assets/images/c-cdance.webp" alt="National Youth Festival">
+            <div class="festival-card-content">
+                <h3>National Youth Festival</h3>
+                <p>Modern celebration of unity and cultural diversity, showcasing the best of Cameroonian youth talent.</p>
+                <a href="#">Explore Festival →</a>
+            </div>
+        </div>
+        
+        <div class="festival-card">
+            <img src="../../assets/images/centre.jpg" alt="Regional Cultural Days">
+            <div class="festival-card-content">
+                <h3>Regional Cultural Days</h3>
+                <p>Grand showcases of traditional dance, music, and attire from across the Centre Region.</p>
+                <a href="#">Explore Festival →</a>
+            </div>
+        </div>
+        
+        <div class="festival-card">
+            <img src="../../assets/images/yaondemusic" alt="Ekang Drum Festival">
+            <div class="festival-card-content">
+                <h3>Ekang Drum Festival</h3>
+                <p>Celebration of the traditional Ekang drums, central to Beti ceremonial and cultural events.</p>
+                <a href="#">Explore Festival →</a>
+            </div>
+        </div>
+        
+        <div class="festival-card">
+            <img src="../../assets/images/NgondoFestival.jpg" alt="Ngondo Festival">
+            <div class="festival-card-content">
+                <h3>Ngondo Festival</h3>
+                <p>Sacred water festival with Sawa influence, featuring traditional boats and ceremonial rituals.</p>
+                <a href="#">Explore Festival →</a>
+            </div>
+        </div>
+        
+        <div class="festival-card">
+            <img src="../../assets/images/c-tradtion.jpg" alt="Royal Court Festivals">
+            <div class="festival-card-content">
+                <h3>Royal Court Festivals</h3>
+                <p>Grand ceremonies at traditional chiefdoms featuring royal regalia and ancestral tributes.</p>
+                <a href="#">Explore Festival →</a>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- FEATURED FESTIVAL SECTION -->
+<section class="featured-festival">
+    <h2>Featured Celebration</h2>
+    <div class="featured-container">
+        
+        <div class="featured-image">
+            <img src="../../assets/images/c-cdance.webp" alt="Beti Ancestral Gathering">
+        </div>
+        
+        <div class="featured-content">
+            <span class="featured-label">Highlight</span>
+            <h3>Beti Ancestral Gathering</h3>
+            <p>
+                The Beti Ancestral Gathering stands as the most powerful expression of community identity 
+                in the Centre Region. This multi-day ceremony combines drumming, masked dance, libation 
+                (sacred pouring of drinks), and royal processions to honor the ancestors and reinforce 
+                lineage connections.
+            </p>
+            <ul class="featured-highlights">
+                <li><strong>Drumming:</strong> Central to the ceremony, the Ekang drums communicate with spirits</li>
+                <li><strong>Masked Dances:</strong> Elaborate masks represent ancestral spirits and moral teachings</li>
+                <li><strong>Libation:</strong> Traditional offering of drinks to honor deceased elders</li>
+                <li><strong>Royal Procession:</strong> Chiefs and elders lead ceremonial marches through the village</li>
+                <li><strong>Community Feast:</strong> Shared meal strengthens bonds between families and clans</li>
+            </ul>
+        </div>
+        
+    </div>
+</section>
+
+<!-- FESTIVAL ELEMENTS SECTION -->
+<section class="festival-elements">
+    <h2>Core Elements of Festival Culture</h2>
+    <div class="elements-grid">
+        
+        <div class="element-box">
+            <span class="element-icon">🥁</span>
+            <h3>Music & Instruments</h3>
+            <p>
+                Traditional drums (Ekang, Ngondo), wooden horns, metal bells, and call-and-response 
+                singing form the sonic landscape of Centre Region festivals.
+            </p>
+        </div>
+        
+        <div class="element-box">
+            <span class="element-icon">🎭</span>
+            <h3>Costumes & Symbols</h3>
+            <p>
+                Elaborate beadwork, royal regalia, ceremonial masks, and symbolic colors represent 
+                clan identities and spiritual meanings.
+            </p>
+        </div>
+        
+        <div class="element-box">
+            <span class="element-icon">🙏</span>
+            <h3>Ritual Practices</h3>
+            <p>
+                Libation ceremonies, ancestral invocations, sacred dances, blessing rites, and 
+                purification rituals maintain spiritual connections.
+            </p>
+        </div>
+        
+    </div>
+</section>
+
+<!-- FESTIVAL CALENDAR -->
+<section class="festival-calendar">
+    <h2>Annual Festival Calendar</h2>
+    <div class="calendar-container">
+        <table class="calendar-table">
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>Festival</th>
+                    <th>Significance</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="month">January</td>
+                    <td class="festival-name">New Year Ceremonies</td>
+                    <td class="significance">Community renewal, ancestral blessings for the year ahead</td>
+                </tr>
+                <tr>
+                    <td class="month">February</td>
+                    <td class="festival-name">National Youth Festival</td>
+                    <td class="significance">National unity, youth empowerment, cultural showcase</td>
+                </tr>
+                <tr>
+                    <td class="month">April</td>
+                    <td class="festival-name">Spring Harvest Festival</td>
+                    <td class="significance">Agricultural celebration, thanksgiving for crops</td>
+                </tr>
+                <tr>
+                    <td class="month">August</td>
+                    <td class="festival-name">Traditional Ceremonies</td>
+                    <td class="significance">Peak of annual rituals, mass gatherings, ancestral homage</td>
+                </tr>
+                <tr>
+                    <td class="month">October</td>
+                    <td class="festival-name">Ekang Drum Festival</td>
+                    <td class="significance">Celebration of traditional drumming heritage</td>
+                </tr>
+                <tr>
+                    <td class="month">December</td>
+                    <td class="festival-name">Cultural Showcases</td>
+                    <td class="significance">End-of-year celebrations, family reunions, communal feasts</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- MEDIA SECTION -->
+<section class="media-section">
+    <h2>Festival Media Gallery</h2>
+    <div class="media-gallery">
+        
+        <div class="media-item">
+            <img src="../../assets/images/c-dance.jpg" alt="Traditional Dance">
+            <div class="media-overlay">Traditional Dance Performance</div>
+        </div>
+        
+        <div class="media-item">
+            <img src="../../assets/images/c-cdance.webp" alt="Festival Drums">
+            <div class="media-overlay">Festival Drumming</div>
+        </div>
+        
+        <div class="media-item">
+            <img src="../../assets/images/NgondoFestival.jpg" alt="Ngondo Festival">
+            <div class="media-overlay">Ngondo Water Ceremony</div>
+        </div>
+        
+        <div class="media-item">
+            <img src="../../assets/images/c-tradtion.jpg" alt="Royal Procession">
+            <div class="media-overlay">Royal Procession</div>
+        </div>
+        
+    </div>
+    <div class="video-placeholder" style="margin-top: 2rem;">
+        <span>🎬</span>
+        <p>Video documentary placeholder — Coming soon</p>
+    </div>
+</section>
+
+<!-- CULTURAL PRESERVATION NOTE -->
+<section class="preservation-note">
+    <h2>Cultural Preservation Status</h2>
+    <p>
+        The festivals of the Centre Region remain vibrant living traditions, actively celebrated by communities 
+        across the region. While modernization and urbanization have brought changes, traditional ceremonies 
+        continue to adapt and thrive. The Cameroonian government recognizes these cultural expressions through 
+        national festivals and cultural policies, and several practices are under consideration for UNESCO 
+        intangible cultural heritage recognition.
+    </p>
+    <div class="preservation-badges">
+        <span class="badge">✓ Actively Celebrated</span>
+        <span class="badge">Government Recognized</span>
+        <span class="badge">Community Led</span>
+    </div>
+</section>
+
+<!-- NAVIGATION DEPTH -->
+<section class="nav-depth">
+    <h2>Continue Exploring</h2>
+    <div class="nav-depth-grid">
+        
+        <a href="center-history.html" class="nav-depth-card">
+            <span>📜</span>
+            <h4>History</h4>
+            <p>Explore the historical events that shaped the Centre Region</p>
+        </a>
+        
+        <a href="#" class="nav-depth-card">
+            <span>🗺️</span>
+            <h4>Geography</h4>
+            <p>Discover the landscapes and natural features of the region</p>
+        </a>
+        
+        <a href="#" class="nav-depth-card">
+            <span>🏛️</span>
+            <h4>Politics</h4>
+            <p>Learn about government and political institutions</p>
+        </a>
+        
+        <a href="../centre.html" class="nav-depth-card">
+            <span>🔙</span>
+            <h4>Region Overview</h4>
+            <p>Return to Centre Region main page</p>
+        </a>
+        
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>
+        <a href="../../index.html">Home</a> |
+        <a href="#">About</a> |
+        <a href="#">Contact</a> |
+        <a href="#">Privacy Policy</a>
+    </p>
+    <p>© 2026 CamHeritage — Celebrating Living Culture</p>
+</footer>
+
+<script>
+// Smooth reveal animations
+const observerOptions = {
+    threshold: 0.2,
+    rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, observerOptions);
+
+// Observe festival cards
+document.querySelectorAll('.festival-card').forEach((card, index) => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(40px)';
+    card.style.transition = `all 0.5s ease ${index * 0.1}s`;
+    observer.observe(card);
+});
+
+// Observe element boxes
+document.querySelectorAll('.element-box').forEach((box, index) => {
+    box.style.opacity = '0';
+    box.style.transform = 'translateY(30px)';
+    box.style.transition = `all 0.5s ease ${index * 0.15}s`;
+    observer.observe(box);
+});
+
+// Observe media items
+document.querySelectorAll('.media-item').forEach((item, index) => {
+    item.style.opacity = '0';
+    item.style.transform = 'scale(0.9)';
+    item.style.transition = `all 0.4s ease ${index * 0.1}s`;
+    observer.observe(item);
+});
+</script>
+
+</body>
+</html>
